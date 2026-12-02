@@ -3,6 +3,9 @@ import {
   getAuth,
   GoogleAuthProvider,
   signInWithPopup,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  updateProfile,
   signOut,
   onAuthStateChanged,
   type Auth,
@@ -47,6 +50,36 @@ export async function signInWithGoogle(): Promise<User | null> {
   const provider = new GoogleAuthProvider();
   const result = await signInWithPopup(auth, provider);
   return result.user;
+}
+
+export async function signInWithEmail(
+  email: string,
+  password: string
+): Promise<User> {
+  if (!auth) {
+    throw new Error(
+      'Firebase is not configured. Complete Firebase setup first.'
+    );
+  }
+  const res = await signInWithEmailAndPassword(auth, email, password);
+  return res.user;
+}
+
+export async function signUpWithEmail(
+  name: string,
+  email: string,
+  password: string
+): Promise<User> {
+  if (!auth) {
+    throw new Error(
+      'Firebase is not configured. Complete Firebase setup first.'
+    );
+  }
+  const res = await createUserWithEmailAndPassword(auth, email, password);
+  if (name.trim()) {
+    await updateProfile(res.user, { displayName: name.trim() });
+  }
+  return res.user;
 }
 
 export async function signOutUser(): Promise<void> {

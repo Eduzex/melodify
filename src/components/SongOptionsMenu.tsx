@@ -9,8 +9,10 @@ import {
   Radio,
   Share2,
   Info,
+  Download,
   X,
 } from 'lucide-react';
+import { downloadSongFile } from '../pages/Downloads';
 import type { Song } from '../types/music';
 import { useLibrary } from '../hooks/useLibrary';
 import { audioService } from '../services/audioService';
@@ -258,6 +260,15 @@ export const SongOptionsMenu: React.FC<SongOptionsMenuProps> = ({
               icon={<Radio className="w-5 h-5" />}
               label="Start Song Radio"
               onClick={handleStartRadio}
+            />
+            <MenuBtn
+              icon={<Download className="w-5 h-5" />}
+              label="Download Song"
+              onClick={() => {
+                downloadSongFile(song);
+                setFeedback('Download started');
+                setTimeout(() => onClose(), 800);
+              }}
             />
             <MenuBtn
               icon={<Share2 className="w-5 h-5" />}

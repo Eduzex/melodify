@@ -4,6 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Melodify — Premium Music Streaming</title>
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+    <script>
+      window.OneSignalDeferred = window.OneSignalDeferred || [];
+      OneSignalDeferred.push(async function(OneSignal) {
+        try {
+          await OneSignal.init({
+            appId: "b27e6d45-8cf3-4d3b-a98d-ccad4eaddc25",
+            allowLocalhostAsSecureOrigin: true
+          });
+        } catch (e) {
+          // Ignore init errors in non-browser/offline environments
+        }
+      });
+    </script>
   </head>
   <body class="bg-[#0B1013] text-[#F5F7F8] antialiased selection:bg-[#83D5F2]/30 selection:text-[#F5F7F8]">
     <div id="root"></div>
